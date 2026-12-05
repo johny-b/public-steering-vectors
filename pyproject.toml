@@ -11,6 +11,10 @@ dependencies = [
     # Pinned: steered_provider subclasses inspect_ai's OpenAICompatibleAPI, which
     # is a private module with no stability guarantee across releases.
     "inspect_ai==0.3.259",
+    # inspect_ai 0.3.259 asks for agent-client-protocol>=0.12.0 with no upper
+    # bound, and imports `acp.helpers`, which 1.x removed. Without this cap a
+    # fresh install fails at `import inspect_ai`.
+    "agent-client-protocol>=0.12.0,<1",
     # Model provider SDKs are not inspect_ai runtime deps; these are the floors
     # it enforces for the agent and judge models.
     # Upper bound is load-bearing, not hygiene. anthropic 1.x removed
